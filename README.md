@@ -20,7 +20,8 @@ See [current validation](docs/VALIDATION.md) and [environment boundaries](docs/E
 
 These results do not close pinned Qwen/CUDA, trained 32k/64k context, representative
 predictive quality, Jev comparison, or the full Overwatch backend/report/UI pipeline.
-Remote CI and merge must be checked separately from local validation.
+GitHub Actions CI runs the source-integrity checks and the full CPU model suite
+on pull requests and on `main`, on Ubuntu and Windows with Python 3.12 and 3.13.
 The repository's existing lock is retained unchanged.
 
 ## Layout
