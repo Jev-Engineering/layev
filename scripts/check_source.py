@@ -24,6 +24,12 @@ LICENSE_BLOBS = {
     "Kev-LICENSE": "e1ece45b775283628888a36bc75f56078cee9de0",
     "Laya-LICENSE": "d9a10c0d8e868ebf8da0b3dc95bb0be634c34bfe",
 }
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+REVIEWED_BINARY_ASSETS = {
+    "assets/icon.png": "89e248f4217507ec10d58a3bd880c4e427b10e7303a2d389a17980728b11962e",
+    "assets/social-preview.png": "0403b2281730a231c6c85e8dff25b95581d5e9d98db658e9903e693d746a23da",
+    "docs/images/banner.png": "8eaf16a4a636bc8fb0daf039934c7f443295b52b2356af3a2d72646df7055017",
+}
 SKIP_DIRECTORIES = {
     ".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache",
     "node_modules", "build", "dist", "runs", ".mypy_cache",
@@ -152,6 +158,10 @@ def audit(files: dict[str, bytes]) -> dict:
             if module in modules:
                 errors.append(f"ambiguous TypeScript module stem: {modules[module]} / {name}")
             modules[module] = name
+        if name in REVIEWED_BINARY_ASSETS:
+            if not raw.startswith(PNG_SIGNATURE) or digest(raw) != REVIEWED_BINARY_ASSETS[name]:
+                errors.append(f"reviewed binary asset hash mismatch or invalid PNG: {name}")
+            continue
         try:
             text = raw.decode("utf-8")
         except UnicodeDecodeError:

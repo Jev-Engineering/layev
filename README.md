@@ -1,12 +1,55 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Jev-Engineering/.github/main/profile/assets/layev-banner.jpg" alt="Parallel question lanes converging through a calibration dial and scorer gauge into one chosen option" width="100%"></p>
+<!-- showcase:banner:start -->
+<p align="center">
+  <img src="docs/images/banner.png" alt="layev by Jev Engineering" width="100%">
+</p>
+<!-- showcase:banner:end -->
+
+<!-- showcase:nav:start -->
+**Jev Engineering** · [All repositories](https://github.com/Jev-Engineering) · [Docs](docs/) · [Contributing](https://github.com/Jev-Engineering/.github/blob/main/CONTRIBUTING.md) · [Security](https://github.com/Jev-Engineering/.github/blob/main/SECURITY.md)
+<!-- showcase:nav:end -->
+
+<div align="center">
 
 # Layev
+
+<!-- showcase:badges:start -->
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-E551BA?logo=python&logoColor=white)
+![Type API service](https://img.shields.io/badge/type-API%20service-F386A1)
+![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-64748B)
+[![CI](https://github.com/Jev-Engineering/layev/actions/workflows/ci.yml/badge.svg)](https://github.com/Jev-Engineering/layev/actions/workflows/ci.yml)
+<!-- showcase:badges:end -->
+
+<!-- showcase:tagline:start -->
+<!-- showcase:tagline:generated sha256=f859f76ada2456d3fe84aec4f00d6fbdb44151eddbd5899ea50493aec5669467 -->
+**Serve an open research API for parallel typed decisions and calibration inspired by Kev and Laya.**
+<!-- showcase:tagline:end -->
+
+</div>
+
+---
+
+## About
 
 Layev is an open research implementation combining Kev's learned option scorer and shared-state question execution with Laya-inspired calibration and reward training. The Python package and CLI retain the `kev-laya` / `kev_laya` names. The code provides typed Choice, Score, and Noul decisions, bounded parallel question batches, training, evaluation, calibration, telemetry, and an Overwatch integration payload.
 
 **Status:** The source has passed CPU fixture tests in its delivery environment. It is a research candidate, not a validated Jev replacement. Native Qwen/tokenizer and CUDA checks, trained 32k/64k context, general predictive quality, Jev-relative quality/cost/latency, and a complete live Overwatch pipeline remain open. See [the next-stage implementation prompt](docs/NEXT_STAGE_PROMPT.md) for the acceptance plan.
 
-## Unreleased source-hardening work
+## Install
+
+```bash
+pip install .
+```
+
+## Quick Start
+
+```bash
+kev-laya --help
+kev-laya-quality --help
+```
+
+## Notes
+
+### Unreleased source-hardening work
 
 The handoff recorded **280 passed, 5 skipped** on Linux CPU. A fresh Windows run
 here also passed **280 tests with 5 skips**, including the real Rust byte-level
@@ -23,7 +66,7 @@ predictive quality, Jev comparison, or the full Overwatch backend/report/UI pipe
 Remote CI and merge must be checked separately from local validation.
 The repository's existing lock is retained unchanged.
 
-## Layout
+### Layout
 
 - `src/kev_laya/`: model, training, serving, telemetry, and checkpoint code.
 - `tests/`: software and numerical regression tests.
@@ -33,7 +76,7 @@ The repository's existing lock is retained unchanged.
 
 The source came from `Kev_Laya_Correctness_Integration.zip` (delivery version `0.1.0+stage3`). That ZIP contains the larger historical evidence and trained fixture artifacts. Those artifacts and any private environment values are not part of this source repository. The [original 45-feature research matrix](docs/research/FEATURE_MATRIX.original.json) is preserved byte-for-byte with its [Layev evidence mapping](docs/research/layev-feature-mapping.json). The mapping records separate source, test, native, quality, and Jev evidence states. It does not establish Jev parity.
 
-## Local setup
+### Local setup
 
 Use Python 3.12 or 3.13 in an environment separate from Overwatch. `requirements-cpu.lock` records the delivery's Linux CPU closure; it is not a validated Windows or CUDA lock.
 
@@ -51,3 +94,21 @@ The [Overwatch integration guide](integrations/overwatch/README.md) documents it
 ## License
 
 Apache-2.0. See [NOTICE](NOTICE) and the retained [Kev and Laya licenses](licenses/).
+
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
+<p align="center">
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
+</p>
+<!-- showcase:footer:end -->
