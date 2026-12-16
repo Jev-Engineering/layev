@@ -139,3 +139,17 @@ def test_index_byte_budget_applies_before_content_fetch(tmp_path, monkeypatch):
     monkeypatch.setattr(module, "MAX_SOURCE_BYTES", 4)
     with pytest.raises(ValueError, match="before reading contents"):
         module.index_files(tmp_path)
+
+
+def test_reviewed_binary_assets_pinned_and_unreviewed_rejected():
+    module = checker()
+    reviewed = {name: (ROOT / name).read_bytes() for name in module.REVIEWED_BINARY_ASSETS}
+    assert module.audit(valid_files() | reviewed)["passed"]
+    first = next(iter(module.REVIEWED_BINARY_ASSETS))
+    tampered = dict(reviewed)
+    tampered[first] = tampered[first] + b"\x00"
+    assert not module.audit(valid_files() | tampered)["passed"]
+    unreviewed = valid_files() | {"docs/images/unreviewed.png": b"\x89PNG\r\n\x1a\n\xff"}
+    report = module.audit(unreviewed)
+    assert not report["passed"]
+    assert any("binary source requires explicit review" in error for error in report["errors"])
